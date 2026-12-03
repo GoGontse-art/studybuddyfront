@@ -1,0 +1,97 @@
+<div class="card">
+  <h2>Subjects</h2>
+  <form class="row" (ngSubmit)="addSubject()">
+    <input name="subjectName" placeholder="New subject (e.g. Databases)" [(ngModel)]="newSubject.name" />
+    <input name="subjectColor" type="color" class="color-input" [(ngModel)]="newSubject.color" />
+    <button type="submit">Add subject</button>
+  </form>
+
+  <div class="row subject-tags">
+    @for (s of subjects(); track s.id) {
+      <span class="tag" [style.background]="s.color">
+        {{ s.name }}
+        <a href="#" class="remove-link" (click)="removeSubject($event, s)">×</a>
+      </span>
+    }
+  </div>
+</div>
+
+<div class="card">
+  <h2>{{ editingId === null ? 'Add task' : 'Edit task' }}</h2>
+  <form (ngSubmit)="save()">
+    <div class="row">
+      <input name="title" placeholder="Task title" [(ngModel)]="form.title" required />
+      <select name="subjectId" [(ngModel)]="form.subjectId">
+        <option [ngValue]="0" disabled>Choose subject</option>
+        @for (s of subjects(); track s.id) {
+          <option [ngValue]="s.id">{{ s.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="row form-gap">
+      <input name="deadline" type="date" [(ngModel)]="form.deadline" />
+      <select name="priority" [(ngModel)]="form.priority">
+        <option value="Low">Low priority</option>
+        <option value="Medium">Medium priority</option>
+        <option value="High">High priority</option>
+      </select>
+    </div>
+
+    <textarea
+      name="description"
+      rows="2"
+      class="form-gap"
+      placeholder="Notes (optional)"
+      [(ngModel)]="form.description"
+    ></textarea>
+
+    <div class="row form-gap buttons">
+      <button type="submit">{{ editingId === null ? 'Add task' : 'Save changes' }}</button>
+      @if (editingId !== null) {
+        <button type="button" class="secondary" (click)="cancelEdit()">Cancel</button>
+      }
+    </div>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+  </form>
+</div>
+
+<div class="card">
+  <div class="row list-header">
+    <h2>Study tasks</h2>
+    <select [ngModel]="filter()" (ngModelChange)="filter.set($event)">
+      <option value="all">All</option>
+      <option value="pending">Pending</option>
+      <option value="done">Completed</option>
+    </select>
+  </div>
+
+  @for (t of visibleTasks(); track t.id) {
+    <div class="item" [class.done]="t.isCompleted" [class.overdue]="isOverdue(t)">
+      <input type="checkbox" class="check" [checked]="t.isCompleted" (change)="toggle(t)" />
+      <div class="grow">
+        <div class="title">{{ t.title }}</div>
+        <div class="muted">
+          @if (t.subject) {
+            <span class="tag" [style.background]="t.subject.color">{{ t.subject.name }}</span>
+          }
+          <span class="due">Due {{ t.deadline | date: 'EEE, d MMM y' }}</span>
+          @if (isOverdue(t)) {
+            <span class="due">(overdue)</span>
+          }
+        </div>
+        @if (t.description) {
+          <div class="muted">{{ t.description }}</div>
+        }
+      </div>
+      <span [class]="'tag p-' + t.priority">{{ t.priority }}</span>
+      <button class="secondary" (click)="edit(t)">Edit</button>
+      <button class="danger" (click)="remove(t)">Delete</button>
+    </div>
+  } @empty {
+    <p class="muted">No tasks to show.</p>
+  }
+</div>

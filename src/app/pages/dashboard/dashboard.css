@@ -1,0 +1,25 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.stat {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.stat .num { font-size: 2rem; font-weight: 700; }
+.stat.bad .num { color: #ef4444; }
+
+.bar { height: 12px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+.bar > div { height: 100%; background: #22c55e; transition: width 0.4s; }
+
+.next-test-info { flex: 2; }
+.next-test .countdown { font-size: 1.4rem; }
+
+.subject-progress { margin-bottom: 12px; }
+.subject-header { justify-content: space-between; margin-bottom: 4px; }
+.subject-header > * { flex: 0 0 auto; min-width: 0; }

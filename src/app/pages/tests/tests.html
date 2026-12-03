@@ -1,0 +1,41 @@
+<div class="card">
+  <h2>Add upcoming test</h2>
+  <form (ngSubmit)="save()">
+    <div class="row">
+      <input name="title" placeholder="Test name (e.g. Midterm)" [(ngModel)]="form.title" />
+      <select name="subjectId" [(ngModel)]="form.subjectId">
+        <option [ngValue]="0" disabled>Choose subject</option>
+        @for (s of subjects(); track s.id) {
+          <option [ngValue]="s.id">{{ s.name }}</option>
+        }
+      </select>
+      <input name="testDate" type="datetime-local" [(ngModel)]="form.testDate" />
+      <button type="submit" class="add-btn">Add test</button>
+    </div>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+  </form>
+</div>
+
+<div class="card">
+  <h2>Upcoming tests</h2>
+  @for (t of tests(); track t.id) {
+    <div class="item">
+      <div class="grow">
+        <div>{{ t.title }}</div>
+        <div class="muted">
+          @if (t.subject) {
+            <span class="tag" [style.background]="t.subject.color">{{ t.subject.name }}</span>
+          }
+          {{ t.testDate | date: 'EEE, d MMM y, HH:mm' }}
+        </div>
+      </div>
+      <div class="countdown">{{ countdown(t.testDate) }}</div>
+      <button class="danger" (click)="remove(t)">Delete</button>
+    </div>
+  } @empty {
+    <p class="muted">No upcoming tests. Add one above.</p>
+  }
+</div>

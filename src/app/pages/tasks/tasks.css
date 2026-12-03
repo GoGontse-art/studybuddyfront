@@ -1,0 +1,15 @@
+.color-input { max-width: 70px; flex: 0 0 70px; min-width: 0; }
+.subject-tags { margin-top: 10px; }
+.subject-tags > * { flex: 0 0 auto; min-width: 0; }
+.remove-link { color: #fff; margin-left: 6px; text-decoration: none; }
+
+.form-gap { margin-top: 8px; }
+.buttons > * { flex: 0 0 auto; min-width: 0; }
+.error { color: #ef4444; }
+
+.list-header h2 { flex: 2; margin: 0; }
+
+.check { width: auto; flex: 0 0 auto; min-width: 0; }
+
+.item.done .title { text-decoration: line-through; color: #9ca3af; }
+.item.overdue .due { color: #ef4444; font-weight: 600; }

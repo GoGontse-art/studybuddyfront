@@ -1,0 +1,68 @@
+@if (data(); as d) {
+  <div class="stats">
+    <div class="stat"><div class="num">{{ d.total }}</div>Total tasks</div>
+    <div class="stat"><div class="num">{{ d.completed }}</div>Completed</div>
+    <div class="stat"><div class="num">{{ d.pending }}</div>Pending</div>
+    <div class="stat bad"><div class="num">{{ d.overdue }}</div>Overdue</div>
+  </div>
+
+  <div class="card">
+    <h2>Overall progress: {{ d.percentComplete }}%</h2>
+    <div class="bar"><div [style.width.%]="d.percentComplete"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Next test</h2>
+    @if (d.nextTest; as t) {
+      <div class="row next-test">
+        <div class="next-test-info">
+          <strong>{{ t.title }}</strong>
+          @if (t.subject) {
+            <span class="tag" [style.background]="t.subject.color">{{ t.subject.name }}</span>
+          }
+          <div class="muted">{{ t.testDate | date: 'EEEE, d MMM y, HH:mm' }}</div>
+        </div>
+        <div class="countdown">{{ countdown(t.testDate) }}</div>
+      </div>
+    } @else {
+      <p class="muted">No upcoming tests. <a routerLink="/tests">Add one</a>.</p>
+    }
+  </div>
+
+  <div class="card">
+    <h2>Progress by subject</h2>
+    @for (s of d.bySubject; track s.subjectId) {
+      <div class="subject-progress">
+        <div class="row subject-header">
+          <span class="tag" [style.background]="s.color">{{ s.name }}</span>
+          <span class="muted">{{ s.completed }} / {{ s.total }}</span>
+        </div>
+        <div class="bar">
+          <div
+            [style.width.%]="s.total ? (s.completed * 100) / s.total : 0"
+            [style.background]="s.color"
+          ></div>
+        </div>
+      </div>
+    } @empty {
+      <p class="muted">No subjects yet. Add some on the <a routerLink="/tasks">Tasks</a> page.</p>
+    }
+  </div>
+
+  <div class="card">
+    <h2>Due soon</h2>
+    @for (t of d.dueSoon; track t.id) {
+      <div class="item">
+        <div class="grow">
+          {{ t.title }}
+          <div class="muted">Due {{ t.deadline | date: 'EEE, d MMM' }}</div>
+        </div>
+        <span [class]="'tag p-' + t.priority">{{ t.priority }}</span>
+      </div>
+    } @empty {
+      <p class="muted">Nothing pending. Nice work! 🎉</p>
+    }
+  </div>
+} @else {
+  <p class="muted">Loading…</p>
+}
